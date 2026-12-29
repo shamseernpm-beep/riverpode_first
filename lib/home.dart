@@ -15,7 +15,10 @@ class MyWidget extends StatelessWidget {
           final count = ref.watch(countProvider);
           return Center(
             child: Column(
-              children: [Text('$count', style: TextStyle(fontSize: 37))],
+              children: [
+                Text('$count', style: TextStyle(fontSize: 37)),
+                Text('$count', style: TextStyle(fontSize: 37)),
+              ],
             ),
           );
         },
