@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
-final countProvider = StateProvider<int>((ref) => 0);
+final countProvider = StateProvider<int>((ref) => 5);
 
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
@@ -13,7 +13,7 @@ class MyWidget extends StatelessWidget {
       body: Consumer(
         builder: (context, ref, child) {
           final count = ref.watch(countProvider);
-          return Center(child: Text('$count'));
+          return Center(child: Text('$count', style: TextStyle(fontSize: 37)));
         },
       ),
       floatingActionButton: Consumer(
