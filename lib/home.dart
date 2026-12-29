@@ -13,7 +13,11 @@ class MyWidget extends StatelessWidget {
       body: Consumer(
         builder: (context, ref, child) {
           final count = ref.watch(countProvider);
-          return Center(child: Text('$count', style: TextStyle(fontSize: 37)));
+          return Center(
+            child: Column(
+              children: [Text('$count', style: TextStyle(fontSize: 37))],
+            ),
+          );
         },
       ),
       floatingActionButton: Consumer(
