@@ -14,11 +14,13 @@ class MyWidget extends StatelessWidget {
         builder: (context, ref, child) {
           final count = ref.watch(countProvider);
           return Center(
-            child: Column(
-              children: [
-                Text('$count', style: TextStyle(fontSize: 37)),
-                Text('$count', style: TextStyle(fontSize: 37)),
-              ],
+            child: Center(
+              child: Column(
+                children: [
+                  Text('$count', style: TextStyle(fontSize: 37)),
+                  Text('$count', style: TextStyle(fontSize: 37)),
+                ],
+              ),
             ),
           );
         },
