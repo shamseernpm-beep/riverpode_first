@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
-final countProvider = StateProvider<int>((ref) => 50);
+final countProvider = StateProvider<int>((ref) => 5);
 
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
