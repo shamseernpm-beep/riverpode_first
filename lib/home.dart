@@ -4,36 +4,36 @@ import 'package:flutter_riverpod/legacy.dart';
 
 final countProvider = StateProvider<int>((ref) => 50);
 
-class MyWidget extends StatelessWidget {
+class MyWidget extends ConsumerWidget {
   const MyWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(countProvider);
     return Scaffold(
-      body: Consumer(
-        builder: (context, ref, child) {
-          final count = ref.watch(countProvider);
-          return Center(
-            child: Center(
-              child: Column(
-                children: [
-                  Text('$count', style: TextStyle(fontSize: 37)),
-                  Text('$count', style: TextStyle(fontSize: 37)),
-                ],
-              ),
+      body: Column(
+        children: [
+          Center(
+            child: Column(
+              children: [
+                Text('Counter App', style: TextStyle(fontSize: 24)),
+                SizedBox(height: 30),
+                Text('$count', style: TextStyle(fontSize: 37)),
+              ],
             ),
-          );
-        },
-      ),
-      floatingActionButton: Consumer(
-        builder: (context, ref, child) {
-          return FloatingActionButton(
-            onPressed: () {
-              ref.read(countProvider.notifier).state++;
-            },
-            child: const Icon(Icons.add),
-          );
-        },
+          ),
+          SizedBox(height: 40),
+          Center(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(onPressed: () {}, icon: Icon(Icons.add)),
+                SizedBox(width: 30),
+                IconButton(onPressed: () {}, icon: Icon(Icons.remove)),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
