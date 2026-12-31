@@ -27,9 +27,19 @@ class MyWidget extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                IconButton(onPressed: () {}, icon: Icon(Icons.add)),
+                IconButton(
+                  onPressed: () {
+                    ref.read(countProvider.notifier).state++;
+                  },
+                  icon: Icon(Icons.add),
+                ),
                 SizedBox(width: 30),
-                IconButton(onPressed: () {}, icon: Icon(Icons.remove)),
+                IconButton(
+                  onPressed: () {
+                    ref.read(countProvider.notifier).state--;
+                  },
+                  icon: Icon(Icons.remove),
+                ),
               ],
             ),
           ),
