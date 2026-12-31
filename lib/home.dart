@@ -16,7 +16,7 @@ class MyWidget extends ConsumerWidget {
           Center(
             child: Column(
               children: [
-                Text('Counter App', style: TextStyle(fontSize: 24)),
+                Text('Counter App ', style: TextStyle(fontSize: 24)),
                 SizedBox(height: 30),
                 Text('$count', style: TextStyle(fontSize: 37)),
               ],
