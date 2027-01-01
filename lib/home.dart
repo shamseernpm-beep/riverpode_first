@@ -1,49 +1,61 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
 
-final countProvider = StateProvider<int>((ref) => 50);
+import 'cart_provider.dart';
 
-class MyWidget extends ConsumerWidget {
-  const MyWidget({super.key});
+class Home extends ConsumerWidget {
+  const Home({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final count = ref.watch(countProvider);
+    final cart = ref.watch(cartProvider);
+    int total = 0;
+
+    for (final item in cart) {
+      total += item.product.price * item.quantity;
+    }
+
     return Scaffold(
-      body: Column(
-        children: [
-          Center(
-            child: Column(
-              children: [
-                Text('Counter App', style: TextStyle(fontSize: 24)),
-                SizedBox(height: 30),
-                Text('$count', style: TextStyle(fontSize: 37)),
-              ],
+      appBar: AppBar(title: const Text('Shopping Cart')),
+      body: ListView.builder(
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          final product = products[index];
+          int quantity = 0;
+
+          for (final item in cart) {
+            if (item.product.id == product.id) {
+              quantity = item.quantity;
+            }
+          }
+
+          return Card(
+            child: ListTile(
+              title: Text(product.name),
+              subtitle: Text('Price: ₹${product.price}'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    onPressed: quantity == 0
+                        ? null
+                        : () => removeFromCart(ref, product),
+                    icon: const Icon(Icons.remove),
+                  ),
+                  Text('$quantity'),
+                  IconButton(
+                    onPressed: () => addToCart(ref, product),
+                    icon: const Icon(Icons.add),
+                  ),
+                ],
+              ),
             ),
-          ),
-          SizedBox(height: 40),
-          Center(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  onPressed: () {
-                    ref.read(countProvider.notifier).state++;
-                  },
-                  icon: Icon(Icons.add),
-                ),
-                SizedBox(width: 30),
-                IconButton(
-                  onPressed: () {
-                    ref.read(countProvider.notifier).state--;
-                  },
-                  icon: Icon(Icons.remove),
-                ),
-              ],
-            ),
-          ),
-        ],
+          );
+        },
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Text('Total: ₹$total', style: const TextStyle(fontSize: 22)),
       ),
     );
   }
