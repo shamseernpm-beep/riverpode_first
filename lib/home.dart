@@ -32,7 +32,7 @@ class Home extends ConsumerWidget {
           return Card(
             child: ListTile(
               title: Text(product.name),
-              subtitle: Text('Price : ₹${product.price}'),
+              subtitle: Text('Price :₹${product.price}'),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
