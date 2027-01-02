@@ -18,38 +18,35 @@ class CartNotifier extends Notifier<List<CartItem>> {
   List<CartItem> build() {
     return [];
   }
-}
 
-void addToCart(WidgetRef ref, Product product) {
-  final cart = ref.read(cartProvider);
+  void addToCart(Product product) {
+    final cart = state;
 
-  for (final item in cart) {
-    if (item.product.id == product.id) {
-      ref.read(cartProvider.notifier).state = [
-        for (final cartItem in cart)
-          if (cartItem.product.id == product.id)
-            CartItem(product: product, quantity: cartItem.quantity + 1)
-          else
-            cartItem,
-      ];
-      return;
+    for (final item in cart) {
+      if (item.product.id == product.id) {
+        state = [
+          for (final cartItem in cart)
+            if (cartItem.product.id == product.id)
+              CartItem(product: product, quantity: cartItem.quantity + 1)
+            else
+              cartItem,
+        ];
+        return;
+      }
     }
+
+    state = [...cart, CartItem(product: product, quantity: 1)];
   }
 
-  ref.read(cartProvider.notifier).state = [
-    ...cart,
-    CartItem(product: product, quantity: 1),
-  ];
-}
+  void removeFromCart(Product product) {
+    final cart = state;
 
-void removeFromCart(WidgetRef ref, Product product) {
-  final cart = ref.read(cartProvider);
-
-  ref.read(cartProvider.notifier).state = [
-    for (final item in cart)
-      if (item.product.id != product.id)
-        item
-      else if (item.quantity > 1)
-        CartItem(product: item.product, quantity: item.quantity - 1),
-  ];
+    state = [
+      for (final item in cart)
+        if (item.product.id != product.id)
+          item
+        else if (item.quantity > 1)
+          CartItem(product: item.product, quantity: item.quantity - 1),
+    ];
+  }
 }

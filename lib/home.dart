@@ -39,12 +39,15 @@ class Home extends ConsumerWidget {
                   IconButton(
                     onPressed: quantity == 0
                         ? null
-                        : () => removeFromCart(ref, product),
+                        : () => ref
+                              .read(cartProvider.notifier)
+                              .removeFromCart(product),
                     icon: const Icon(Icons.remove),
                   ),
                   Text('$quantity'),
                   IconButton(
-                    onPressed: () => addToCart(ref, product),
+                    onPressed: () =>
+                        ref.read(cartProvider.notifier).addToCart(product),
                     icon: const Icon(Icons.add),
                   ),
                 ],
