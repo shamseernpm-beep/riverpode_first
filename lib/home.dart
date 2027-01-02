@@ -16,7 +16,7 @@ class Home extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Shopping Cart')),
+      appBar: AppBar(title: const Text('Shopping  Cart')),
       body: ListView.builder(
         itemCount: products.length,
         itemBuilder: (context, index) {
