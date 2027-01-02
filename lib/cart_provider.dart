@@ -9,7 +9,16 @@ final products = [
   const Product(id: '3', name: 'Watch', price: 300),
 ];
 
-final cartProvider = StateProvider<List<CartItem>>((ref) => []);
+final cartProvider = NotifierProvider<CartNotifier, List<CartItem>>(
+  CartNotifier.new,
+);
+
+class CartNotifier extends Notifier<List<CartItem>> {
+  @override
+  List<CartItem> build() {
+    return [];
+  }
+}
 
 void addToCart(WidgetRef ref, Product product) {
   final cart = ref.read(cartProvider);
